@@ -1,0 +1,198 @@
+/* Todo.css - 3D Background with Revolving Diamonds */
+
+.todo-background {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f1829 0%, #1a2332 25%, #243447 50%, #1a2332 75%, #0f1829 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  perspective: 1000px;
+}
+
+/* Create the 3D diamond shapes */
+.todo-background::before,
+.todo-background::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(45deg, #4a90e2, #357abd, #2c5aa0);
+  transform: rotate(45deg);
+  border-radius: 8px;
+  box-shadow: 
+    0 0 20px rgba(74, 144, 226, 0.3),
+    inset 0 0 20px rgba(255, 255, 255, 0.1);
+  animation: revolve 8s linear infinite;
+  z-index: -1;
+}
+
+.todo-background::before {
+  top: 15%;
+  left: 10%;
+  animation-delay: 0s;
+  transform: rotate(45deg) rotateX(30deg) rotateY(45deg);
+}
+
+.todo-background::after {
+  top: 60%;
+  right: 15%;
+  animation-delay: -4s;
+  transform: rotate(45deg) rotateX(-30deg) rotateY(-45deg);
+  width: 80px;
+  height: 80px;
+}
+
+/* Additional diamonds using generated content */
+.todo-background {
+  position: relative;
+}
+
+/* Create more diamonds using multiple pseudo-elements approach */
+.diamond1, .diamond2, .diamond3, .diamond4, .diamond5 {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(45deg, #4a90e2, #357abd, #2c5aa0, #4a90e2);
+  transform: rotate(45deg);
+  border-radius: 6px;
+  box-shadow: 
+    0 0 15px rgba(74, 144, 226, 0.4),
+    inset 0 0 15px rgba(255, 255, 255, 0.1);
+  z-index: -1;
+}
+
+/* Position and animate each diamond */
+.diamond1 {
+  top: 25%;
+  right: 25%;
+  animation: revolve 10s linear infinite;
+  transform: rotate(45deg) rotateX(45deg) rotateY(30deg);
+}
+
+.diamond2 {
+  bottom: 20%;
+  left: 20%;
+  width: 45px;
+  height: 45px;
+  animation: revolve 12s linear infinite reverse;
+  transform: rotate(45deg) rotateX(-45deg) rotateY(-30deg);
+}
+
+.diamond3 {
+  top: 50%;
+  left: 50%;
+  width: 35px;
+  height: 35px;
+  animation: revolve 15s linear infinite;
+  transform: rotate(45deg) rotateX(60deg) rotateY(60deg);
+  opacity: 0.8;
+}
+
+.diamond4 {
+  top: 10%;
+  right: 40%;
+  width: 40px;
+  height: 40px;
+  animation: revolve 9s linear infinite reverse;
+  transform: rotate(45deg) rotateX(-60deg) rotateY(45deg);
+}
+
+.diamond5 {
+  bottom: 30%;
+  right: 10%;
+  width: 55px;
+  height: 55px;
+  animation: revolve 11s linear infinite;
+  transform: rotate(45deg) rotateX(30deg) rotateY(-60deg);
+}
+
+/* Keyframes for revolving animation */
+@keyframes revolve {
+  0% {
+    transform: rotate(45deg) rotateX(0deg) rotateY(0deg) translateZ(0px);
+    opacity: 0.6;
+  }
+  25% {
+    transform: rotate(90deg) rotateX(90deg) rotateY(90deg) translateZ(50px);
+    opacity: 1;
+  }
+  50% {
+    transform: rotate(135deg) rotateX(180deg) rotateY(180deg) translateZ(0px);
+    opacity: 0.8;
+  }
+  75% {
+    transform: rotate(180deg) rotateX(270deg) rotateY(270deg) translateZ(-50px);
+    opacity: 0.6;
+  }
+  100% {
+    transform: rotate(225deg) rotateX(360deg) rotateY(360deg) translateZ(0px);
+    opacity: 0.6;
+  }
+}
+
+/* Floating animation for subtle movement */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(45deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(45deg);
+  }
+}
+
+/* Add floating effect to some diamonds */
+.diamond2 {
+  animation: revolve 12s linear infinite reverse, float 6s ease-in-out infinite;
+}
+
+.diamond4 {
+  animation: revolve 9s linear infinite reverse, float 8s ease-in-out infinite;
+}
+
+/* Enhance the main container */
+.todo-background {
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.3);
+}
+
+/* Add subtle glow effect to form elements */
+.todo-background .form-control {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(74, 144, 226, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  color: #ffffff;  /* Bright white text */
+  font-weight: 500; /* Slightly bolder */
+}
+.todo-background .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.todo-background .form-control:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(74, 144, 226, 0.6);
+  box-shadow: 0 0 15px rgba(74, 144, 226, 0.3);
+}
+
+.todo-background .btn {
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.todo-background .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .diamond1, .diamond2, .diamond3, .diamond4, .diamond5 {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .todo-background::before,
+  .todo-background::after {
+    width: 40px;
+    height: 40px;
+  }
+}
